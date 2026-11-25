@@ -137,7 +137,9 @@
     "logoutAllConfirmTitle": "Logout from all devices?",
     "logoutAllConfirmDescription": "This will logout all active sessions",
     "logoutSuccess": "Logged out successfully",
-    "logoutAllSuccess": "All other devices logged out successfully"
+    "logoutAllSuccess": "All other devices logged out successfully",
+    "location": "Location",
+    "unknownLocation": "Unknown"
   },
   "notFound": {
     "title": "Page not found",
