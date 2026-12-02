@@ -53,11 +53,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="w-full max-w-md">
-      <div className="space-y-6 rounded-lg border border-border bg-card p-8 text-card-foreground shadow-2xl shadow-black/10 dark:shadow-black/30">
+    <div className="mx-auto w-full max-w-md">
+      <div className="border-border bg-card text-card-foreground space-y-6 rounded-lg border p-8 shadow-sm">
         <div className="space-y-2 text-center">
           <h1 className="text-2xl font-bold tracking-tight">{t.login.title}</h1>
-          <p className="text-sm text-muted-foreground">{t.login.description}</p>
+          <p className="text-muted-foreground text-sm">{t.login.description}</p>
         </div>
 
         <Form {...form}>
@@ -84,7 +84,7 @@ export default function LoginPage() {
                 <FormItem>
                   <div className="flex items-center justify-between">
                     <FormLabel>{t.login.password}</FormLabel>
-                    <Link href="/forgot-password" className="text-sm text-primary hover:underline">
+                    <Link href="/forgot-password" className="text-primary text-sm hover:underline">
                       {t.login.forgotPassword}
                     </Link>
                   </div>
@@ -98,7 +98,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                        className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2 transition-colors"
                       >
                         {showPassword ? (
                           <EyeOff className="h-4 w-4" />
@@ -126,16 +126,16 @@ export default function LoginPage() {
             <span className="w-full border-t" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-card px-2 text-muted-foreground">{t.login.orContinueWith}</span>
+            <span className="bg-card text-muted-foreground px-2">{t.login.orContinueWith}</span>
           </div>
         </div>
 
         <GoogleLoginButton />
 
         <div className="border-t pt-4 text-center">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             {t.login.noAccount}{' '}
-            <Link href="/register" className="font-medium text-primary hover:underline">
+            <Link href="/register" className="text-primary font-medium hover:underline">
               {t.login.register}
             </Link>
           </p>

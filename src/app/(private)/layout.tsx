@@ -1,16 +1,46 @@
+import { cookies } from 'next/headers';
+
+import { cn } from '@/lib/utils';
 import { CurrentUserProvider } from '@/context/current-user';
+import { AppSidebar } from './_components/sidebar/app-sidebar';
+import { LayoutControls } from './_components/sidebar/layout-controls';
+import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { SessionLocationCapture } from '@/components/session-location/session-location-capture';
 
-export default function PrivateLayout({
+export default async function PrivateLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const defaultOpen = cookieStore.get('sidebar_state')?.value !== 'false';
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-200 via-slate-300 to-slate-200 p-4 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+    <div className="min-h-screen">
       <CurrentUserProvider>
         <SessionLocationCapture />
-        {children}
+        <SidebarProvider defaultOpen={defaultOpen}>
+          <AppSidebar />
+          <SidebarInset
+            className={cn(
+              '[html[data-content-layout=centered]_&]:mx-auto! [html[data-content-layout=centered]_&]:max-w-screen-2xl!',
+              'max-[113rem]:peer-data-[variant=inset]:mr-2! min-[101rem]:peer-data-[variant=inset]:peer-data-[state=collapsed]:mr-auto!',
+            )}
+          >
+            <header
+              className={cn(
+                'flex h-12 shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear',
+                '[html[data-navbar-style=sticky]_&]:bg-background/50 [html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-50 [html[data-navbar-style=sticky]_&]:overflow-hidden [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:backdrop-blur-md',
+              )}
+            >
+              <div className="flex w-full items-center justify-between px-4 lg:px-6">
+                <SidebarTrigger className="-ml-1" />
+                <LayoutControls />
+              </div>
+            </header>
+            <div className="h-full min-w-0 p-4 md:p-6">{children}</div>
+          </SidebarInset>
+        </SidebarProvider>
       </CurrentUserProvider>
     </div>
   );

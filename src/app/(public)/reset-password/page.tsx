@@ -83,11 +83,11 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="w-full max-w-md">
-      <div className="space-y-6 rounded-lg border border-border bg-card p-8 text-card-foreground shadow-2xl shadow-black/10 dark:shadow-black/30">
+    <div className="mx-auto w-full max-w-md">
+      <div className="border-border bg-card text-card-foreground space-y-6 rounded-lg border p-8 shadow-sm">
         <div className="space-y-2 text-center">
           <h1 className="text-2xl font-bold tracking-tight">{t.resetPassword.title}</h1>
-          <p className="text-sm text-muted-foreground">{t.resetPassword.description}</p>
+          <p className="text-muted-foreground text-sm">{t.resetPassword.description}</p>
         </div>
 
         <Form {...form}>
@@ -113,7 +113,7 @@ export default function ResetPasswordPage() {
                             new: !prev.new,
                           }))
                         }
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                        className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2 transition-colors"
                       >
                         {showPassword.new ? (
                           <EyeOff className="h-4 w-4" />
@@ -150,7 +150,7 @@ export default function ResetPasswordPage() {
                             confirm: !prev.confirm,
                           }))
                         }
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                        className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2 transition-colors"
                       >
                         {showPassword.confirm ? (
                           <EyeOff className="h-4 w-4" />

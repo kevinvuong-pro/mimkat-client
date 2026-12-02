@@ -45,15 +45,15 @@ export default function VerifyEmailPage() {
   }, [router, countdown]);
 
   return (
-    <div className="w-full max-w-md">
-      <div className="space-y-6 rounded-lg border border-border bg-card p-8 text-card-foreground shadow-2xl shadow-black/10 dark:shadow-black/30">
+    <div className="mx-auto w-full max-w-md">
+      <div className="border-border bg-card text-card-foreground space-y-6 rounded-lg border p-8 shadow-sm">
         {isLoading ? (
           <div className="space-y-4 text-center">
             <div className="flex justify-center">
               <Loader2 className="h-16 w-16 animate-spin text-blue-500" />
             </div>
             <h2 className="text-2xl font-bold tracking-tight">{t.verifyEmail.loading}</h2>
-            <p className="text-sm text-muted-foreground">{t.verifyEmail.verifying}</p>
+            <p className="text-muted-foreground text-sm">{t.verifyEmail.verifying}</p>
           </div>
         ) : error ? (
           <div className="space-y-4 text-center">
@@ -63,7 +63,7 @@ export default function VerifyEmailPage() {
             <h2 className="text-2xl font-bold tracking-tight text-red-600 dark:text-red-400">
               {t.verifyEmail.error}
             </h2>
-            <p className="text-sm text-muted-foreground">{error.message}</p>
+            <p className="text-muted-foreground text-sm">{error.message}</p>
             <div className="space-y-3 pt-4">
               <Button asChild className="w-full">
                 <Link href="/login">{t.verifyEmail.backToLogin}</Link>
@@ -78,8 +78,8 @@ export default function VerifyEmailPage() {
             <h2 className="text-2xl font-bold tracking-tight text-green-600 dark:text-green-400">
               {t.verifyEmail.success}
             </h2>
-            <p className="text-sm text-muted-foreground">{t.verifyEmail.successMessage}</p>
-            <div className="rounded-lg bg-muted p-4">
+            <p className="text-muted-foreground text-sm">{t.verifyEmail.successMessage}</p>
+            <div className="bg-muted rounded-lg p-4">
               <p className="text-sm font-medium">
                 {t.verifyEmail.redirectingIn.replace('{countdown}', countdown.toString())}
               </p>
@@ -96,7 +96,7 @@ export default function VerifyEmailPage() {
               <Mail className="h-16 w-16 text-blue-500" />
             </div>
             <h2 className="text-2xl font-bold tracking-tight">{t.verifyEmail.title}</h2>
-            <p className="text-sm text-muted-foreground">{t.verifyEmail.checkEmailLink}</p>
+            <p className="text-muted-foreground text-sm">{t.verifyEmail.checkEmailLink}</p>
           </div>
         )}
       </div>

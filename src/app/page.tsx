@@ -47,7 +47,7 @@ export default function Home() {
 
         <section className="flex flex-1 items-center py-10">
           <div className="max-w-3xl">
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300">
+            <p className="mb-5 text-sm font-semibold tracking-[0.3em] text-cyan-300 uppercase">
               Chào mừng đến với Mimkat
             </p>
             <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">

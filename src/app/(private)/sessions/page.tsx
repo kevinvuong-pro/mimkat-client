@@ -1,12 +1,19 @@
 'use client';
 
-import Link from 'next/link';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { useRef, useState, useEffect } from 'react';
-import { LogOut, Tablet, Loader2, Monitor, Smartphone } from 'lucide-react';
 import { useMutation, useQueryClient, useInfiniteQuery } from '@tanstack/react-query';
+import { LogOut, MapPin, Tablet, Loader2, Monitor, Smartphone, CalendarDays } from 'lucide-react';
 
+import {
+  Card,
+  CardTitle,
+  CardAction,
+  CardHeader,
+  CardContent,
+  CardDescription,
+} from '@/components/ui/card';
 import {
   AlertDialog,
   AlertDialogTitle,
@@ -21,8 +28,7 @@ import { useI18n } from '@/context/i18n';
 import { Session } from '@/types/session';
 import { Button } from '@/components/ui/button';
 import { getSessions } from '@/services/sessions';
-import { Separator } from '@/components/ui/separator';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { Skeleton } from '@/components/ui/skeleton';
 import { logoutDevice, logoutAllDevices } from '@/services/users';
 import { formatDate as formatLocaleDate } from '@/lib/formatting/formatters';
 import { SessionLocationMap } from '@/components/session-location/session-location-map';
@@ -33,7 +39,6 @@ export default function SessionsPage() {
   const queryClient = useQueryClient();
 
   const loadMoreRef = useRef<HTMLDivElement>(null);
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
   const [selectedSessionId, setSelectedSessionId] = useState('');
   const [issDialogOpen, setIsDialogOpen] = useState({ all: false, single: false });
 
@@ -49,12 +54,9 @@ export default function SessionsPage() {
   const sessions = data?.pages.flatMap((page) => page.items) ?? [];
 
   useEffect(() => {
-    const viewport = scrollAreaRef.current?.querySelector<HTMLElement>(
-      '[data-radix-scroll-area-viewport]',
-    );
     const loadMore = loadMoreRef.current;
 
-    if (!viewport || !loadMore || !hasNextPage) return;
+    if (!loadMore || !hasNextPage) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -62,7 +64,7 @@ export default function SessionsPage() {
           void fetchNextPage();
         }
       },
-      { root: viewport, rootMargin: '0px 0px 120px 0px' },
+      { rootMargin: '0px 0px 120px 0px' },
     );
 
     observer.observe(loadMore);
@@ -117,119 +119,131 @@ export default function SessionsPage() {
   };
 
   if (isLoading) {
-    return <Loader2 className="h-8 w-8 animate-spin text-primary" />;
+    return (
+      <Card className="max-w-full min-w-0 pb-3">
+        <CardHeader>
+          <CardTitle>{t.sessions.title}</CardTitle>
+          <CardDescription>{t.sessions.description}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <div key={index} className="flex items-center gap-4 rounded-md border p-4">
+              <Skeleton className="size-10 rounded-full" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="h-4 w-1/3" />
+                <Skeleton className="h-3 w-1/2" />
+                <Skeleton className="h-3 w-2/3" />
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+    );
   }
 
   return (
     <>
-      <div className="w-full max-w-2xl">
-        <div className="space-y-6 rounded-lg border border-border bg-card p-8 text-card-foreground shadow-2xl shadow-black/10 dark:shadow-black/30">
-          <div className="space-y-2 text-center">
-            <h1 className="text-2xl font-bold tracking-tight">{t.sessions.title}</h1>
-            <p className="text-sm text-muted-foreground">{t.sessions.description}</p>
-          </div>
-
-          {totalSessions > 1 && (
-            <div className="flex justify-end border-b pb-4">
-              <Button
-                variant="destructive"
-                onClick={() => setIsDialogOpen((prev) => ({ ...prev, all: true }))}
-              >
-                <LogOut className="mr-2 h-4 w-4" />
-                {t.sessions.logoutAllOthers.replace('{count}', totalSessions.toString())}
-              </Button>
-            </div>
-          )}
-
-          <div className="space-y-3">
-            <ScrollArea ref={scrollAreaRef} className="h-[432px] w-full">
-              <div className="pr-4">
-                {sessions.map((session: Session, index: number) => (
-                  <div key={session.id}>
-                    <div
-                      className={`rounded-lg p-3 transition-colors ${
-                        session.isCurrent
-                          ? 'border-2 border-primary bg-primary/10 dark:bg-primary/20'
-                          : 'bg-muted/50 hover:bg-muted'
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 flex-1 items-start gap-3">
-                          <div
-                            className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${
-                              session.isCurrent ? 'bg-primary/20 dark:bg-primary/30' : 'bg-muted'
-                            }`}
-                          >
-                            {getDeviceIcon(session.deviceType)}
+      <main className="@container/main flex w-full max-w-full min-w-0 flex-col gap-6">
+        <Card className="max-w-full min-w-0">
+          <CardHeader className="px-4 sm:px-6">
+            <CardTitle>{t.sessions.title}</CardTitle>
+            <CardDescription>{t.sessions.description}</CardDescription>
+            {totalSessions > 1 && (
+              <CardAction>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  aria-label={t.sessions.logoutAll}
+                  onClick={() => setIsDialogOpen((prev) => ({ ...prev, all: true }))}
+                >
+                  <LogOut />
+                  <span className="hidden sm:inline">{t.sessions.logoutAll}</span>
+                </Button>
+              </CardAction>
+            )}
+          </CardHeader>
+          <CardContent className="max-w-full min-w-0 px-4 sm:px-6">
+            <div className="w-full">
+              <div className="space-y-3">
+                {sessions.map((session: Session) => (
+                  <article
+                    key={session.id}
+                    className={`min-w-0 rounded-xl border p-4 transition-colors sm:p-5 ${
+                      session.isCurrent
+                        ? 'border-primary/50 bg-primary/[0.03]'
+                        : 'bg-card hover:bg-muted/30'
+                    }`}
+                  >
+                    <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,3.5fr)_minmax(0,1fr)] lg:items-center">
+                      <div className="flex min-w-0 items-start gap-3 sm:gap-4">
+                        <div className="bg-muted text-muted-foreground flex size-11 shrink-0 items-center justify-center rounded-xl sm:size-12">
+                          {getDeviceIcon(session.deviceType)}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex min-w-0 flex-wrap items-center gap-2">
+                            <h3 className="min-w-0 text-sm font-semibold break-words sm:text-base">
+                              {session.deviceName}
+                            </h3>
                           </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between gap-2">
-                              <p className="text-sm font-medium">{session.deviceName}</p>
-                              {session.isCurrent && (
-                                <span className="ml-auto inline-flex items-center rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
-                                  {t.sessions.currentDevice}
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-xs text-muted-foreground">
-                              {session.deviceType} • {session.ipAddress}
-                            </p>
-                            <div className="text-xs text-muted-foreground">
-                              {t.sessions.location}: <SessionLocationMap session={session} />
-                            </div>
-                            <div className="mt-2 space-y-1 text-xs">
-                              <div className="flex justify-between">
-                                <span className="text-muted-foreground">
-                                  {t.sessions.createdAt}:
-                                </span>
-                                <span className="font-medium">{formatDate(session.createdAt)}</span>
-                              </div>
-                              {/* <div className="flex justify-between">
-                                <span className="text-muted-foreground">
-                                  {t.sessions.lastUsed}:
-                                </span>
-                                <span className="font-medium">
-                                  {formatDate(session.lastUsedAt)}
-                                </span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-muted-foreground">
-                                  {t.sessions.expiresAt}:
-                                </span>
-                                <span className="font-medium">{formatDate(session.expiresAt)}</span>
-                              </div> */}
-                            </div>
+                          <div className="text-muted-foreground mt-1 flex min-w-0 flex-wrap items-center gap-x-2 text-xs">
+                            <span>{session.deviceType}</span>
+                            <span aria-hidden="true" className="text-border">
+                              |
+                            </span>
+                            <span className="break-all">{session.ipAddress}</span>
                           </div>
                         </div>
-                        {!session.isCurrent && (
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            className="flex-shrink-0 text-destructive hover:bg-destructive/10"
-                            onClick={() => openLogoutDialog(session.id)}
-                          >
-                            <LogOut className="h-4 w-4" />
-                          </Button>
-                        )}
                       </div>
+
+                      <div className="grid min-w-0 gap-3 border-t pt-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:border-0 lg:pt-0">
+                        <div className="min-w-0">
+                          <p className="text-muted-foreground flex items-center gap-2.5 text-xs">
+                            <MapPin className="size-4 shrink-0" />
+                            {t.sessions.location}
+                          </p>
+                          <div className="mt-1 min-w-0 text-sm font-medium break-words">
+                            <SessionLocationMap session={session} />
+                          </div>
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-muted-foreground flex items-center gap-2.5 text-xs">
+                            <CalendarDays className="size-4 shrink-0" />
+                            {t.sessions.createdAt}
+                          </p>
+                          <p className="mt-1 text-sm font-medium break-words">
+                            {formatDate(session.createdAt)}
+                          </p>
+                        </div>
+                      </div>
+
+                      {session.isCurrent ? (
+                        <span className="bg-primary/10 text-primary inline-flex min-h-9 w-fit shrink-0 items-center justify-self-end rounded-md px-3 text-xs font-medium">
+                          {t.sessions.currentDevice}
+                        </span>
+                      ) : (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          aria-label={t.sessions.logoutDevice}
+                          title={t.sessions.logoutDevice}
+                          className="text-destructive hover:bg-destructive/10 hover:text-destructive w-fit justify-self-end"
+                          onClick={() => openLogoutDialog(session.id)}
+                        >
+                          <LogOut className="size-4" />
+                          <span>{t.sessions.logoutDevice}</span>
+                        </Button>
+                      )}
                     </div>
-                    {index < sessions.length - 1 && <Separator className="my-3" />}
-                  </div>
+                  </article>
                 ))}
-                <div ref={loadMoreRef} className="flex h-8 items-center justify-center">
-                  {isFetchingNextPage && <Loader2 className="h-5 w-5 animate-spin text-primary" />}
+                <div ref={loadMoreRef} className="flex h-2 items-center justify-center">
+                  {isFetchingNextPage && <Loader2 className="text-primary h-5 w-5 animate-spin" />}
                 </div>
               </div>
-            </ScrollArea>
-          </div>
-
-          <div className="border-t pt-4">
-            <Button asChild variant="outline" className="w-full">
-              <Link href="/home">{t.sessions.backToHome}</Link>
-            </Button>
-          </div>
-        </div>
-      </div>
+            </div>
+          </CardContent>
+        </Card>
+      </main>
 
       <AlertDialog
         open={issDialogOpen.single}

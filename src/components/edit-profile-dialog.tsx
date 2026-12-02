@@ -32,18 +32,25 @@ interface EditProfileDialogProps {
   open: boolean;
   currentUser: CurrentUser;
   onOpenChange: (open: boolean) => void;
+  onProfileUpdated?: (data: UpdateProfileRequest) => void;
 }
 
-export function EditProfileDialog({ open, currentUser, onOpenChange }: EditProfileDialogProps) {
+export function EditProfileDialog({
+  open,
+  currentUser,
+  onOpenChange,
+  onProfileUpdated,
+}: EditProfileDialogProps) {
   const { t } = useI18n();
   const queryClient = useQueryClient();
 
   const { mutate, isPending } = useMutation({
     onError: (err) => toast.error(err.message),
-    onSuccess: () => {
+    onSuccess: async (_, updatedProfile) => {
       onOpenChange(false);
+      onProfileUpdated?.(updatedProfile);
       toast.success(t.editProfile.updateSuccess);
-      queryClient.invalidateQueries({ queryKey: ['getMe'] });
+      await queryClient.invalidateQueries({ queryKey: ['getMe'] });
     },
     mutationFn: (data: UpdateProfileRequest) => updateProfile(data),
   });

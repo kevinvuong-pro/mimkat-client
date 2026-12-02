@@ -176,7 +176,7 @@ export function PwaInstallManager() {
         : 'Open the browser menu (⋮) and choose "Install app" or "Add to Home screen".';
 
   return (
-    <aside className="fixed bottom-4 left-1/2 z-50 flex w-fit max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-xl border bg-background p-3 text-foreground shadow-lg">
+    <aside className="bg-background text-foreground fixed bottom-4 left-1/2 z-50 flex w-fit max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-xl border p-3 shadow-lg">
       {isBrowserAction ? (
         <ExternalLink className="mx-2 size-5 shrink-0" />
       ) : (
@@ -198,7 +198,7 @@ export function PwaInstallManager() {
         <X />
       </Button>
       {showInstructions && (
-        <div className="absolute bottom-full left-1/2 mb-2 w-[400px] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-xl border bg-background p-4 text-sm shadow-lg">
+        <div className="bg-background absolute bottom-full left-1/2 mb-2 w-[400px] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-xl border p-4 text-sm shadow-lg">
           <p className="font-semibold">{labels.howTo}</p>
           <p className="mt-2">{instructions}</p>
           <Button className="mt-3" size="sm" onClick={() => setShowInstructions(false)}>
