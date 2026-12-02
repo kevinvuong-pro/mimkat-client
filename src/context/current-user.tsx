@@ -7,7 +7,7 @@ import { ReactNode, useContext, createContext } from 'react';
 
 import { getMe } from '@/services/users';
 import { CurrentUserContextType } from '@/types/user';
-import { clearTokens } from '@/lib/auth-token-storage';
+import { clearTokens } from '@/lib/auth/token-storage';
 
 const CurrentUserContext = createContext<CurrentUserContextType | undefined>(undefined);
 

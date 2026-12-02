@@ -5,7 +5,7 @@ import { I18nProvider } from '@/context/i18n';
 import { Toaster } from '@/components/ui/sonner';
 import { QueryProvider } from '@/providers/query-provider';
 import { ThemeProvider } from '@/providers/theme-provider';
-import { PwaServiceWorker } from '@/components/pwa-service-worker';
+import { PwaServiceWorker } from '@/components/pwa/pwa-service-worker';
 
 export const metadata: Metadata = {
   title: 'Mimkat',

@@ -23,9 +23,9 @@ import { Button } from '@/components/ui/button';
 import { getSessions } from '@/services/sessions';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { formatDate as formatLocaleDate } from '@/lib/formatters';
 import { logoutDevice, logoutAllDevices } from '@/services/users';
-import { SessionLocationMap } from '@/components/session-location-map';
+import { formatDate as formatLocaleDate } from '@/lib/formatting/formatters';
+import { SessionLocationMap } from '@/components/session-location/session-location-map';
 
 export default function SessionsPage() {
   const router = useRouter();

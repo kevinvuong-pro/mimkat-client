@@ -1,5 +1,5 @@
 import { CurrentUserProvider } from '@/context/current-user';
-import { SessionLocationCapture } from '@/components/session-location-capture';
+import { SessionLocationCapture } from '@/components/session-location/session-location-capture';
 
 export default function PrivateLayout({
   children,

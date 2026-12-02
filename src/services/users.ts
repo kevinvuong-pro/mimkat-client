@@ -14,9 +14,9 @@ import {
   GetProfileByIdentifierRequest,
   GetProfileByIdentifierResponse,
 } from '@/types';
-import { apiClient } from '@/lib/api-client';
-import { handleApiError } from '@/lib/error-handler';
-import { clearTokens } from '@/lib/auth-token-storage';
+import { apiClient } from '@/lib/api/api-client';
+import { clearTokens } from '@/lib/auth/token-storage';
+import { handleApiError } from '@/lib/api/error-handler';
 
 const getMe = async (): Promise<CurrentUser> => {
   try {
