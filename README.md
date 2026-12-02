@@ -85,6 +85,7 @@ mimkat-client/
 - `npm run lint` - Run ESLint
 - `npm run lint:fix` - Fix ESLint errors
 - `npm run format` - Format code with Prettier
+- `npm run generate:presets` - Generate theme presets
 - `npm test` - Run Vitest tests
 
 ## 🎨 Tech Stack
@@ -100,7 +101,7 @@ mimkat-client/
 - **Tailwind CSS** - Utility-first CSS
 - **Radix UI** - Headless UI Components
 - **Lucide React** - Icon Library
-- **next-themes** - Theme Management
+- **Theme preferences** - Custom theme modes and presets
 
 ### Forms & Validation
 
@@ -144,7 +145,7 @@ All API calls are centralized in `src/services/`:
 
 ### Error Handling
 
-Centralized error handling in `src/lib/error-handler.ts`
+Centralized error handling in `src/lib/api/error-handler.ts`
 
 API errors use a stable response shape with `success`, `statusCode`, `error`,
 `message`, `timestamp`, and `path`. Validation failures may also include an
@@ -153,8 +154,8 @@ client responses.
 
 ### Locale-aware formatting
 
-Dates and numbers are formatted through `src/lib/formatters.ts` using the
-active English or Vietnamese locale.
+Dates and numbers are formatted through `src/lib/formatting/formatters.ts`
+using the active English or Vietnamese locale.
 
 ### Theme Support
 
