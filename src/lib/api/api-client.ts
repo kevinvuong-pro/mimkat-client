@@ -33,7 +33,16 @@ apiClient.interceptors.response.use(
     const currentPath = getCurrentPath();
 
     if (error.response?.status === 403) {
-      redirectToLogin(currentPath);
+      const message = error.response.data?.message;
+      if (
+        [
+          'User does not exist',
+          'Account has been disabled',
+          'Session is invalid or has been logged out',
+        ].includes(message)
+      ) {
+        redirectToLogin(currentPath);
+      }
 
       return Promise.reject(error);
     }
