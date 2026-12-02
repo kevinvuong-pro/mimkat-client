@@ -137,7 +137,9 @@
     "logoutAllConfirmTitle": "Đăng xuất khỏi tất cả thiết bị?",
     "logoutAllConfirmDescription": "Thao tác này sẽ đăng xuất tất cả các phiên đăng nhập",
     "logoutSuccess": "Đăng xuất thành công",
-    "logoutAllSuccess": "Đã đăng xuất tất cả thiết bị khác thành công"
+    "logoutAllSuccess": "Đã đăng xuất tất cả thiết bị khác thành công",
+    "location": "Vị trí",
+    "unknownLocation": "Không rõ"
   },
   "notFound": {
     "title": "Không tìm thấy trang bạn yêu cầu",

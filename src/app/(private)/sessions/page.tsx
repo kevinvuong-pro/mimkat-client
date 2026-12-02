@@ -25,6 +25,7 @@ import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { formatDate as formatLocaleDate } from '@/lib/formatters';
 import { logoutDevice, logoutAllDevices } from '@/services/users';
+import { SessionLocationMap } from '@/components/session-location-map';
 
 export default function SessionsPage() {
   const router = useRouter();
@@ -173,9 +174,9 @@ export default function SessionsPage() {
                             <p className="text-xs text-muted-foreground">
                               {session.deviceType} • {session.ipAddress}
                             </p>
-                            <p className="text-xs text-muted-foreground">
-                              Location: {session.location}
-                            </p>
+                            <div className="text-xs text-muted-foreground">
+                              {t.sessions.location}: <SessionLocationMap session={session} />
+                            </div>
                             <div className="mt-2 space-y-1 text-xs">
                               <div className="flex justify-between">
                                 <span className="text-muted-foreground">
