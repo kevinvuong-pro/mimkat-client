@@ -21,7 +21,6 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { logout } from '@/services/auth';
-import { hasPermission } from '@/lib/auth/permissions';
 import { useCurrentUser } from '@/context/current-user';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
@@ -29,9 +28,6 @@ export function NavUser() {
   const router = useRouter();
   const { isMobile } = useSidebar();
   const { currentUser } = useCurrentUser();
-  const accessLabel = hasPermission(currentUser?.permissions ?? [], '*', '*')
-    ? 'System admin'
-    : currentUser?.roles.map(({ name }) => name).join(', ');
 
   const { mutate } = useMutation({
     mutationFn: logout,
@@ -58,7 +54,6 @@ export function NavUser() {
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{currentUser?.fullName}</span>
                 <span className="text-muted-foreground truncate text-xs">{currentUser?.email}</span>
-                <span className="text-muted-foreground truncate text-xs">{accessLabel}</span>
               </div>
               <EllipsisVertical className="ml-auto size-4" />
             </SidebarMenuButton>
