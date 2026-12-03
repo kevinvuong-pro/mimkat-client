@@ -95,7 +95,9 @@ export default function ProfilePage() {
 
   const accessLabel = hasPermission(currentUser?.permissions ?? [], '*', '*')
     ? 'System admin'
-    : currentUser?.roles.map(({ name }) => name).join(', ');
+    : currentUser?.roles
+        .map(({ name }) => name.charAt(0).toUpperCase() + name.slice(1))
+        .join(' & ');
 
   const isOwnProfile = currentUser?.id === identifier || identifier === currentUser?.username;
 
