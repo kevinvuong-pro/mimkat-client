@@ -66,7 +66,7 @@ export function NavUser() {
           >
             <DropdownMenuItem asChild className="cursor-pointer p-0 font-normal">
               <Link
-                href="/profile"
+                href={`/${currentUser?.username || currentUser?.id}`}
                 className="hover:bg-accent focus:bg-accent flex items-center gap-2 px-1 py-1.5 text-left text-sm outline-none"
               >
                 <Avatar className="h-8 w-8 rounded-lg">

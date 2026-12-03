@@ -1,8 +1,12 @@
+import Link from 'next/link';
 import { cookies } from 'next/headers';
+import { Monitor } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 import { CurrentUserProvider } from '@/context/current-user';
 import { AppSidebar } from './_components/sidebar/app-sidebar';
+import { MobileProfileLink } from './_components/mobile-profile-link';
 import { LayoutControls } from './_components/sidebar/layout-controls';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { SessionLocationCapture } from '@/components/session-location/session-location-capture';
@@ -33,9 +37,21 @@ export default async function PrivateLayout({
                 '[html[data-navbar-style=sticky]_&]:bg-background/50 [html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-50 [html[data-navbar-style=sticky]_&]:overflow-hidden [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:backdrop-blur-md',
               )}
             >
-              <div className="flex w-full items-center justify-between px-4 lg:px-6">
-                <SidebarTrigger className="-ml-1" />
-                <LayoutControls />
+              <div className="relative flex w-full items-center justify-between px-4 lg:px-6">
+                <div className="flex items-center gap-1 lg:gap-2">
+                  <SidebarTrigger className="-ml-1" />
+                </div>
+                <div className="flex flex-1 items-center justify-evenly md:hidden">
+                  <Button asChild size="icon-sm" variant="ghost">
+                    <Link prefetch={false} href="/sessions" aria-label="Sessions">
+                      <Monitor />
+                    </Link>
+                  </Button>
+                  <MobileProfileLink />
+                </div>
+                <div className="flex items-center gap-2">
+                  <LayoutControls />
+                </div>
               </div>
             </header>
             <div className="h-full min-w-0 p-4 md:p-6">{children}</div>
