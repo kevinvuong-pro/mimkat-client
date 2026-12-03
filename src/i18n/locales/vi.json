@@ -171,8 +171,8 @@
     "cancel": "Hủy",
     "fullNameRequired": "Họ và tên là bắt buộc",
     "usernameMinLength": "Tên người dùng phải có ít nhất 3 ký tự",
-    "usernamePattern": "Tên người dùng chỉ có thể chứa chữ cái, số và dấu gạch dưới",
-    "phoneNumberPattern": "Định dạng số điện thoại không hợp lệ",
+    "usernamePattern": "Tên người dùng phải có 3-20 ký tự, bắt đầu và kết thúc bằng chữ cái hoặc số, không chứa dấu chấm hoặc gạch dưới liên tiếp",
+    "phoneNumberPattern": "Số điện thoại phải có 10-20 ký tự và chỉ chứa số, +, -, khoảng trắng hoặc dấu ngoặc đơn",
     "updateSuccess": "Cập nhật hồ sơ thành công!",
     "noChanges": "Không có thay đổi nào để lưu"
   }

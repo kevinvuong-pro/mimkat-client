@@ -35,6 +35,9 @@ interface EditProfileDialogProps {
   onProfileUpdated?: (data: UpdateProfileRequest) => void;
 }
 
+const phonePattern = /^[0-9+\-\s()]*$/;
+const usernamePattern = /^[a-zA-Z0-9]([._](?![._])|[a-zA-Z0-9]){1,18}[a-zA-Z0-9]$/;
+
 export function EditProfileDialog({
   open,
   currentUser,
@@ -58,22 +61,18 @@ export function EditProfileDialog({
   const formSchema = z.object({
     username: z
       .string()
-      .min(3, t.editProfile.usernameMinLength)
-      .max(50)
-      .regex(/^[a-zA-Z0-9_]+$/, t.editProfile.usernamePattern)
-      .optional()
-      .or(z.literal('')),
+      .refine(
+        (value) =>
+          !value || (value.length >= 3 && value.length <= 20 && usernamePattern.test(value)),
+        { message: t.editProfile.usernamePattern },
+      ),
     phoneNumber: z
       .string()
-      .regex(/^[0-9+\-() ]*$/, t.editProfile.phoneNumberPattern)
-      .optional()
-      .or(z.literal('')),
-    fullName: z
-      .string()
-      .min(1, t.editProfile.fullNameRequired)
-      .max(100)
-      .optional()
-      .or(z.literal('')),
+      .refine(
+        (value) => !value || (value.length >= 10 && value.length <= 20 && phonePattern.test(value)),
+        { message: t.editProfile.phoneNumberPattern },
+      ),
+    fullName: z.string().max(100),
   });
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -88,7 +87,7 @@ export function EditProfileDialog({
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     const updateData: UpdateProfileRequest = {};
 
-    if (values.fullName && values.fullName !== currentUser.fullName) {
+    if (values.fullName !== (currentUser.fullName ?? '')) {
       updateData.fullName = values.fullName;
     }
 
