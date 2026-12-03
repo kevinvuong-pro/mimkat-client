@@ -36,6 +36,7 @@
     "cancel": "Cancel",
     "contact": "Contact info",
     "email": "Email",
+    "role": "Role",
     "phoneNumber": "Phone Number",
     "accountStatus": "Account Status",
     "isActive": "Active",
@@ -170,8 +171,8 @@
     "cancel": "Cancel",
     "fullNameRequired": "Full name is required",
     "usernameMinLength": "Username must be at least 3 characters",
-    "usernamePattern": "Username can only contain letters, numbers, and underscores",
-    "phoneNumberPattern": "Invalid phone number format",
+    "usernamePattern": "Username must be 3-20 characters, start and end with a letter or number, and contain no consecutive dots or underscores",
+    "phoneNumberPattern": "Phone number must be 10-20 characters and contain only numbers, +, -, spaces, or parentheses",
     "updateSuccess": "Profile updated successfully!",
     "noChanges": "No changes to save"
   }

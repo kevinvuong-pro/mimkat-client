@@ -32,6 +32,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ChangePasswordRequest, User } from '@/types';
+import { hasPermission } from '@/lib/auth/permissions';
 import { useCurrentUser } from '@/context/current-user';
 import { EditProfileDialog } from '@/components/edit-profile-dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -91,6 +92,12 @@ export default function ProfilePage() {
   const { identifier } = useParams<{ identifier: string }>();
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isPasswordDialogOpen, setIsPasswordDialogOpen] = useState(false);
+
+  const accessLabel = hasPermission(currentUser?.permissions ?? [], '*', '*')
+    ? 'System admin'
+    : currentUser?.roles
+        .map(({ name }) => name.charAt(0).toUpperCase() + name.slice(1))
+        .join(' & ');
 
   const isOwnProfile = currentUser?.id === identifier || identifier === currentUser?.username;
 
@@ -281,10 +288,7 @@ export default function ProfilePage() {
                 <>
                   <InfoRow label={t.profile.fullName} value={currentUser?.fullName || '—'} />
                   <InfoRow label={t.profile.email} value={currentUser?.email || '—'} />
-                  <InfoRow
-                    label={t.profile.username}
-                    value={currentUser?.username ? `@${currentUser.username}` : '—'}
-                  />
+                  <InfoRow label={t.profile.role} value={accessLabel} />
                   <InfoRow label={t.profile.phoneNumber} value={currentUser?.phoneNumber || '—'} />
                 </>
               ) : (
