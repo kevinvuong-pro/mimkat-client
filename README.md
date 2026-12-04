@@ -33,6 +33,8 @@ cp .env.example .env
 NEXT_PUBLIC_API_URL=http://localhost:3000
 ```
 
+For browser and PWA push notifications, also configure the Firebase Web App and public VAPID values shown in `.env.example`. The API must have its Firebase service-account credential configured. Users can opt in from **Notifications** after signing in; browser permission is requested only after that explicit action. Setup and API details are documented in the API repository at `documents/modules/push-notifications.md`.
+
 ## 🚀 Getting Started
 
 ### Development Mode
