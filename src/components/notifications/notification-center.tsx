@@ -29,6 +29,7 @@ export function NotificationCenter() {
 
   const [page, setPage] = useState(1);
   const [pushEnabled, setPushEnabled] = useState(false);
+  const [isPushUpdating, setIsPushUpdating] = useState(false);
   const [permission, setPermission] = useState<NotificationPermission>('default');
 
   const configured = isPushConfigured();
@@ -78,6 +79,7 @@ export function NotificationCenter() {
   }, [configured]);
 
   const enablePush = async () => {
+    setIsPushUpdating(true);
     try {
       const token = await requestPushToken();
       await registerFcmToken({
@@ -94,10 +96,13 @@ export function NotificationCenter() {
     } catch (error) {
       if ('Notification' in window) setPermission(Notification.permission);
       toast.error(error instanceof Error ? error.message : 'Could not enable push notifications');
+    } finally {
+      setIsPushUpdating(false);
     }
   };
 
   const disablePush = async () => {
+    setIsPushUpdating(true);
     try {
       const token = await getExistingPushToken();
       if (token) await revokeFcmToken({ token });
@@ -107,6 +112,8 @@ export function NotificationCenter() {
       toast.success('Push notifications disabled');
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not disable push notifications');
+    } finally {
+      setIsPushUpdating(false);
     }
   };
 
@@ -142,11 +149,23 @@ export function NotificationCenter() {
           <Button
             type="button"
             variant={pushEnabled ? 'outline' : 'default'}
-            disabled={!configured || permission === 'denied'}
             onClick={() => void (pushEnabled ? disablePush() : enablePush())}
+            disabled={isPushUpdating || !configured || permission === 'denied'}
           >
-            {pushEnabled ? <BellOff /> : <Bell />}
-            {pushEnabled ? 'Disable push' : 'Enable push'}
+            {isPushUpdating ? (
+              <Loader2 className="animate-spin" />
+            ) : pushEnabled ? (
+              <BellOff />
+            ) : (
+              <Bell />
+            )}
+            {isPushUpdating
+              ? pushEnabled
+                ? 'Disabling push...'
+                : 'Enabling push...'
+              : pushEnabled
+                ? 'Disable push'
+                : 'Enable push'}
           </Button>
         </CardContent>
       </Card>
