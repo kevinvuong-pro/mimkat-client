@@ -47,7 +47,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               label: 'Dashboards',
               items: [
                 { url: '/home', title: 'Home', icon: LayoutDashboard },
-                { url: '/message', title: 'Message', icon: MessageCircle },
+                { url: '/messages', title: 'Messages', icon: MessageCircle },
                 { url: '/notifications', title: 'Notifications', icon: Bell },
               ],
             },
