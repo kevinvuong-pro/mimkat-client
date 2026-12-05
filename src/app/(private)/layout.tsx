@@ -4,10 +4,12 @@ import { Monitor } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { ChatSocketProvider } from '@/hooks/use-chat-socket';
 import { CurrentUserProvider } from '@/context/current-user';
 import { AppSidebar } from './_components/sidebar/app-sidebar';
 import { MobileProfileLink } from './_components/mobile-profile-link';
 import { LayoutControls } from './_components/sidebar/layout-controls';
+import { ChatCallProvider } from '@/components/chat/chat-call-provider';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { SessionLocationCapture } from '@/components/session-location/session-location-capture';
 
@@ -22,41 +24,45 @@ export default async function PrivateLayout({
   return (
     <div className="min-h-screen">
       <CurrentUserProvider>
-        <SessionLocationCapture />
-        <SidebarProvider defaultOpen={defaultOpen}>
-          <AppSidebar />
-          <SidebarInset
-            className={cn(
-              '[html[data-content-layout=centered]_&]:mx-auto! [html[data-content-layout=centered]_&]:max-w-screen-2xl!',
-              'max-[113rem]:peer-data-[variant=inset]:mr-2! min-[101rem]:peer-data-[variant=inset]:peer-data-[state=collapsed]:mr-auto!',
-            )}
-          >
-            <header
-              className={cn(
-                'flex h-12 shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear',
-                '[html[data-navbar-style=sticky]_&]:bg-background/50 [html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-50 [html[data-navbar-style=sticky]_&]:overflow-hidden [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:backdrop-blur-md',
-              )}
-            >
-              <div className="relative flex w-full items-center justify-between px-4 lg:px-6">
-                <div className="flex items-center gap-1 lg:gap-2">
-                  <SidebarTrigger className="-ml-1" />
-                </div>
-                <div className="flex flex-1 items-center justify-evenly md:hidden">
-                  <Button asChild size="icon-sm" variant="ghost">
-                    <Link prefetch={false} href="/sessions" aria-label="Sessions">
-                      <Monitor />
-                    </Link>
-                  </Button>
-                  <MobileProfileLink />
-                </div>
-                <div className="flex items-center gap-2">
-                  <LayoutControls />
-                </div>
-              </div>
-            </header>
-            <div className="h-full min-w-0 p-4 md:p-6">{children}</div>
-          </SidebarInset>
-        </SidebarProvider>
+        <ChatSocketProvider>
+          <ChatCallProvider>
+            <SessionLocationCapture />
+            <SidebarProvider defaultOpen={defaultOpen}>
+              <AppSidebar />
+              <SidebarInset
+                className={cn(
+                  '[html[data-content-layout=centered]_&]:mx-auto! [html[data-content-layout=centered]_&]:max-w-screen-2xl!',
+                  'max-[113rem]:peer-data-[variant=inset]:mr-2! min-[101rem]:peer-data-[variant=inset]:peer-data-[state=collapsed]:mr-auto!',
+                )}
+              >
+                <header
+                  className={cn(
+                    'flex h-12 shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear',
+                    '[html[data-navbar-style=sticky]_&]:bg-background/50 [html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-50 [html[data-navbar-style=sticky]_&]:overflow-hidden [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:backdrop-blur-md',
+                  )}
+                >
+                  <div className="relative flex w-full items-center justify-between px-4 lg:px-6">
+                    <div className="flex items-center gap-1 lg:gap-2">
+                      <SidebarTrigger className="-ml-1" />
+                    </div>
+                    <div className="flex flex-1 items-center justify-evenly md:hidden">
+                      <Button asChild size="icon-sm" variant="ghost">
+                        <Link prefetch={false} href="/sessions" aria-label="Sessions">
+                          <Monitor />
+                        </Link>
+                      </Button>
+                      <MobileProfileLink />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <LayoutControls />
+                    </div>
+                  </div>
+                </header>
+                <div className="h-full min-w-0 p-4 md:p-6">{children}</div>
+              </SidebarInset>
+            </SidebarProvider>
+          </ChatCallProvider>
+        </ChatSocketProvider>
       </CurrentUserProvider>
     </div>
   );
