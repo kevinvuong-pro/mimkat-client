@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useShallow } from 'zustand/react/shallow';
-import { Bell, Command, LayoutDashboard } from 'lucide-react';
+import { Bell, Command, MessageCircle, LayoutDashboard } from 'lucide-react';
 
 import {
   Sidebar,
@@ -47,6 +47,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               label: 'Dashboards',
               items: [
                 { url: '/home', title: 'Home', icon: LayoutDashboard },
+                { url: '/message', title: 'Message', icon: MessageCircle },
                 { url: '/notifications', title: 'Notifications', icon: Bell },
               ],
             },
